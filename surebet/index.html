@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Surebet kalkulačka | Surebety.blog</title>
 <meta name="description" content="Bezplatná surebet kalkulačka – vpíš vklad na jednu stranu a ostatné vklady sa dopočítajú. Podpora provízie burzy, 2–4 výsledkov a zaokrúhľovania.">
+<script>if(/[?&]theme=terminal\b/.test(location.search))document.documentElement.setAttribute("data-theme","terminal")</script>
 <style>
   :root{
     --bg:#f6f7f9; --card:#fff; --text:#1d2530; --muted:#6b7684; --line:#e1e5ea; --field:#f6f7f9;
@@ -62,6 +63,9 @@
     .totrow .lbl{grid-column:2 / 4}
     .totrow .res{grid-column:2 / 6;text-align:left}
   }
+/* téma „Terminál“ pre web surebety.blog (?theme=terminal) */
+:root[data-theme="terminal"]{ --bg:#0B0F14; --card:#121821; --text:#E6EDF3; --muted:#8B98A6; --line:#1F2A36; --field:#0B0F14;
+  --accent:#22C55E; --ok:#4ADE80; --ok-bg:#0F2A1A; --bad:#F87171; --bad-bg:#2A1214; --sel:#13261B; }
 </style>
 </head>
 <body>
