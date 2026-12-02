@@ -62,6 +62,11 @@ header h1{font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--brigh
 }
 .f.mine label{color:var(--mine)}
 .f.mine:focus-within{border-color:#7AA2F7}
+/* hlavička strán zápasu nad vstupmi */
+.teams{margin-bottom:5px;align-items:end}
+.team{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--dim);padding:0 2px}
+.team.mine{color:var(--mine)}
+.teams.g3 #teamA{grid-column:span 2}
 /* protistrana: rovnaký rytmus, ale neutrálna sivá */
 .f.opp{box-shadow:inset 3px 0 0 rgba(107,124,153,.6)}
 .hint{
@@ -178,13 +183,19 @@ details[open] summary::before{transform:rotate(90deg)}
   <button id="mAko" aria-pressed="false">AKO</button>
 </div>
 
+<div class="grid g3 teams" id="teamRow">
+  <div class="team mine" id="teamA">Tím A · tvoj tip</div>
+  <div class="team opp">Tím B · opačný</div>
+</div>
 <div class="grid g3" id="mainRow">
-  <div class="f mine"><label>Soft kurz</label><input id="R" type="text" inputmode="decimal" placeholder="2,03"></div>
-  <div class="f mine" id="uCell"><label>Sharp moja</label><input id="U" type="text" inputmode="decimal" placeholder="1,79"></div>
-  <div class="f opp"><label>Sharp proti</label><input id="T" type="text" inputmode="decimal" placeholder="2,09"></div>
+  <div class="f mine"><label>Soft · tím A</label><input id="R" type="text" inputmode="decimal" placeholder="2,03"></div>
+  <div class="f mine" id="uCell"><label>Sharp · tím A</label><input id="U" type="text" inputmode="decimal" placeholder="1,79"></div>
+  <div class="f opp"><label>Sharp · tím B</label><input id="T" type="text" inputmode="decimal" placeholder="2,09"></div>
 </div>
 
-<p class="hint"><b class="sw-mine">Modré</b> = tvoja strana, ten istý výsledok u soft aj sharp knihy&nbsp;· <b>sivé</b> = opačný výsledok u sharpu</p>
+<p class="hint"><b class="sw-mine">Tím A</b> = výsledok, na ktorý stavíš (napr. výhra domácich alebo viac gólov), <b>tím B</b> = opačný výsledok.
+<b>Soft</b> = kancelária, kde podávaš (Tipsport, Fortuna…), <b>sharp</b> = referenčný trh (Pinnacle, burza).
+Príklad: Tipsport dáva na A 2,03, Pinnacle má A 1,79 a B 2,09.</p>
 
 <div class="grid g2" id="marzaRow">
   <div class="f"><label>Marža sharpu %</label><input id="marzaIn" type="text" inputmode="decimal" placeholder="—"></div>
@@ -200,15 +211,15 @@ details[open] summary::before{transform:rotate(90deg)}
 </div>
 
 <div class="grid g3" id="leg2Row" style="display:none">
-  <div class="f mine"><label>2. noha kurz</label><input id="R2" type="text" inputmode="decimal" placeholder="—"></div>
-  <div class="f mine"><label>2. noha sharp moja</label><input id="U2" type="text" inputmode="decimal" placeholder="—"></div>
-  <div class="f opp"><label>2. noha sharp proti</label><input id="T2" type="text" inputmode="decimal" placeholder="—"></div>
+  <div class="f mine"><label>2. noha · soft A</label><input id="R2" type="text" inputmode="decimal" placeholder="—"></div>
+  <div class="f mine"><label>2. noha · sharp A</label><input id="U2" type="text" inputmode="decimal" placeholder="—"></div>
+  <div class="f opp"><label>2. noha · sharp B</label><input id="T2" type="text" inputmode="decimal" placeholder="—"></div>
 </div>
 
 <div class="grid g3" id="leg3Row" style="display:none">
-  <div class="f mine"><label>3. noha kurz</label><input id="R3" type="text" inputmode="decimal" placeholder="—"></div>
-  <div class="f mine"><label>3. noha sharp moja</label><input id="U3" type="text" inputmode="decimal" placeholder="—"></div>
-  <div class="f opp"><label>3. noha sharp proti</label><input id="T3" type="text" inputmode="decimal" placeholder="—"></div>
+  <div class="f mine"><label>3. noha · soft A</label><input id="R3" type="text" inputmode="decimal" placeholder="—"></div>
+  <div class="f mine"><label>3. noha · sharp A</label><input id="U3" type="text" inputmode="decimal" placeholder="—"></div>
+  <div class="f opp"><label>3. noha · sharp B</label><input id="T3" type="text" inputmode="decimal" placeholder="—"></div>
 </div>
 
 <div class="grid g2" id="arbRow" style="display:none">
@@ -233,7 +244,7 @@ details[open] summary::before{transform:rotate(90deg)}
 
 <div class="verdict warn" id="verdict">
   <div class="v-label" id="vLabel">Zadaj kurzy</div>
-  <div class="v-sub" id="vSub">Soft kurz a obe strany sharpu</div>
+  <div class="v-sub" id="vSub">Soft na tím A a sharp na tím A aj B</div>
   <div class="v-num hidden" id="vNum">—</div>
   <div class="v-numsub hidden" id="vNumSub"></div>
 </div>
@@ -262,7 +273,7 @@ details[open] summary::before{transform:rotate(90deg)}
     <code>PA = T/(T+U) − 1/R</code> je pravdepodobnostná výhoda v percentuálnych bodoch.
     <code>W = R × PA</code> je matematická výhoda. Vklad je Kellyho podiel
     <code>W/(R−1)</code> vynásobený multiplikátorom a bankrollom.<br><br>
-    <b>Arbitráž potrebuje len dva kurzy</b> — soft kurz a sharp proti. Moja strana sharpu
+    <b>Arbitráž potrebuje len dva kurzy</b> — soft na tím A a sharp na tím B. Sharp na tím A
     do výpočtu istého zisku nevstupuje, treba ju len na PA, hranicu hodnoty a cenu hedžu.
     Keď ju nezadáš, tie tri riadky sa vynechajú a zvyšok počíta normálne.<br><br>
     Záporná arbitráž nie je chyba — je to kombinovaná marža oboch kníh, čiže presne to,
@@ -275,7 +286,7 @@ details[open] summary::before{transform:rotate(90deg)}
     <b>Dopočet z marže.</b> Ak vidíš len jednu stranu sharpu, druhá sa dá dorátať zo známej marže knihy:
     <code>U = 1 / (1 + m − 1/T)</code>, kde <code>m</code> je marža v desatinnom tvare (2,5 % → 0,025).
     Dopočítané pole zozelenie a hodnota sa ukáže ako náhľad — keď ju prepíšeš ručne, tvoja hodnota vyhráva.
-    Rovnako to funguje aj opačne, keď chýba strana proti.<br><br>
+    Rovnako to funguje aj opačne, keď chýba strana tímu B.<br><br>
     Z toho vzorca vyjde <code>p = 1 − 1 / (T × (1 + m))</code>, čiže proporcionálne odstránenie marže.
     Platí len pre dvojcestný trh — pri 1X2 sa marža delí na tri strany a číslo bude zlé.
     A pozor: skutočné knihy nedelia maržu rovnomerne, na outsiderov jej dávajú viac. Pri kurzoch nad ~4
@@ -291,7 +302,7 @@ details[open] summary::before{transform:rotate(90deg)}
   var $=function(id){return document.getElementById(id)};
   var mode='value';
   var arbAdv=false;   /* sharp moja v arbitráži — skrytá, kým si ju nevypýtaš */
-  var BTN_ON='+ Sharp moja · PA a cena hedžu', BTN_OFF='− Skryť sharp moja';
+  var BTN_ON='+ Sharp tím A · PA a cena hedžu', BTN_OFF='− Skryť sharp tím A';
   var MIN=[null,1.1,2,3,4,5,6,7,8,9,10];
 
   function num(v){
@@ -342,6 +353,8 @@ details[open] summary::before{transform:rotate(90deg)}
     $('uCell').style.display=hide?'none':'';
     $('mainRow').classList.toggle('g2',hide);
     $('mainRow').classList.toggle('g3',!hide);
+    $('teamRow').classList.toggle('g2',hide);
+    $('teamRow').classList.toggle('g3',!hide);
     $('advBtn').classList.toggle('hidden',mode!=='arb');
     $('advBtn').textContent=arbAdv?BTN_OFF:BTN_ON;
   }
@@ -400,11 +413,11 @@ details[open] summary::before{transform:rotate(90deg)}
     var strop=m>0?(1/m):Infinity;
     if(okT&&!okU){
       var iu=1+m-1/t;
-      if(iu<=0||1/iu<=1){res.U=NaN;res.err='Pri marži '+pct(m)+' sa dá dopočítať len kurz proti pod '+(isFinite(strop)?strop.toFixed(2):'∞');return res;}
+      if(iu<=0||1/iu<=1){res.U=NaN;res.err='Pri marži '+pct(m)+' sa dá dopočítať len kurz tímu B pod '+(isFinite(strop)?strop.toFixed(2):'∞');return res;}
       res.U=1/iu; res.dU=true;
     }else if(okU&&!okT){
       var it=1+m-1/u;
-      if(it<=0||1/it<=1){res.T=NaN;res.err='Pri marži '+pct(m)+' sa dá dopočítať len kurz moja pod '+(isFinite(strop)?strop.toFixed(2):'∞');return res;}
+      if(it<=0||1/it<=1){res.T=NaN;res.err='Pri marži '+pct(m)+' sa dá dopočítať len kurz tímu A pod '+(isFinite(strop)?strop.toFixed(2):'∞');return res;}
       res.T=1/it; res.dT=true;
     }
     return res;
@@ -439,7 +452,7 @@ details[open] summary::before{transform:rotate(90deg)}
   function dopocetNota(der,g,U,T,marza){
     if(!der){$('tipBox').style.display='none';return;}
     $('tipHead').textContent='Dopočítaný kurz';
-    $('tip').textContent='Sharp '+(g.dU?'moja ':'proti ')+(g.dU?U:T).toFixed(3)+
+    $('tip').textContent='Sharp '+(g.dU?'tím A ':'tím B ')+(g.dU?U:T).toFixed(3)+
       ' nie je odčítaná z knihy — vyrátala sa z marže '+pct(marza)+
       '. PA aj výška vkladu stoja na tom odhade: ak je skutočná marža o pol bodu inde, hranica hodnoty sa posunie o toľko isto. '+
       (marza<0.001?'Nulová marža znamená, že celý kurz berieš ako férovú cenu — sedí to na burzu či Polymarket, na klasickú knihu nie.':'');
@@ -468,7 +481,7 @@ details[open] summary::before{transform:rotate(90deg)}
       }
       if(Ls.length<2){
         drawScale(NaN,NaN);$('tipBox').style.display='none';
-        verdict('warn','Zadaj aspoň dve nohy','Každá noha potrebuje soft kurz a obe strany sharpu');rows([]);return;
+        verdict('warn','Zadaj aspoň dve nohy','Každá noha potrebuje soft kurz na A a sharp na A aj B');rows([]);return;
       }
       var Rc=1,pc=1,zlaMarza=false,minPA=1;
       Ls.forEach(function(l){Rc*=l.R;pc*=l.p;if(zlaM(l.marza,l.der))zlaMarza=true;minPA=Math.min(minPA,l.PA);});
@@ -523,7 +536,7 @@ details[open] summary::before{transform:rotate(90deg)}
       if(!isFinite(R)||!isFinite(T)||R<=1||T<=1){
         drawScale(NaN,NaN); $('tipBox').style.display='none'; $('sharpOut').textContent='—';
         if(g1.err) verdict('warn','Marža nesedí ku kurzu',g1.err);
-        else verdict('warn','Zadaj kurzy','Stačí soft kurz a sharp proti');
+        else verdict('warn','Zadaj kurzy','Stačí soft na tím A a sharp na tím B');
         rows([]);return;
       }
       var maU=isFinite(U)&&U>1;
@@ -558,8 +571,8 @@ details[open] summary::before{transform:rotate(90deg)}
       }
       var LA=[];
       if(maU)LA.push([der1?'Marža sharpu (zadaná)':'Marža sharpu',pct(marzaA),zlaM(marzaA,der1)]);
-      if(g1.dU)LA.push(['Sharp moja — dopočítaná',U.toFixed(3)]);
-      if(g1.dT)LA.push(['Sharp proti — dopočítaná',T.toFixed(3)]);
+      if(g1.dU)LA.push(['Sharp tím A — dopočítaný',U.toFixed(3)]);
+      if(g1.dT)LA.push(['Sharp tím B — dopočítaný',T.toFixed(3)]);
       LA.push(['Hranica arbitráže',rarb.toFixed(3)]);
       if(maU)LA.push(['Hranica hodnoty (PA = 0)',rminA.toFixed(3)]);
       LA.push(['Arbitráž',pct(arb),arb<=0],
@@ -574,7 +587,7 @@ details[open] summary::before{transform:rotate(90deg)}
                 ['EV bez hedžu',(soft*WA>=0?'+':'')+eur(soft*WA)],
                 ['Cena hedžu',(soft*WA-zisk>=0?'−':'+')+eur(Math.abs(soft*WA-zisk))]);
       }else if(!hideU){
-        LA.push(['PA a cena hedžu','doplň sharp moja']);
+        LA.push(['PA a cena hedžu','doplň sharp na tím A']);
       }
       rows(LA);
       dopocetNota(der1,g1,U,T,marzaA);
@@ -584,7 +597,7 @@ details[open] summary::before{transform:rotate(90deg)}
     if(!isFinite(R)||!isFinite(U)||!isFinite(T)||R<=1||U<=1||T<=1){
       drawScale(NaN,NaN);
       if(g1.err) verdict('warn','Marža nesedí ku kurzu',g1.err);
-      else verdict('warn','Zadaj kurzy','Soft kurz a obe strany sharpu — alebo jedna strana + marža');
+      else verdict('warn','Zadaj kurzy','Soft na tím A a sharp na A aj B — alebo jedna strana sharpu + marža');
       rows([]);return;
     }
 
@@ -615,8 +628,8 @@ details[open] summary::before{transform:rotate(90deg)}
     }
 
     var L=[[der1?'Marža sharpu (zadaná)':'Marža sharpu',pct(marza),zlaM(marza,der1)]];
-    if(g1.dU)L.push(['Sharp moja — dopočítaná',U.toFixed(3)]);
-    if(g1.dT)L.push(['Sharp proti — dopočítaná',T.toFixed(3)]);
+    if(g1.dU)L.push(['Sharp tím A — dopočítaný',U.toFixed(3)]);
+    if(g1.dT)L.push(['Sharp tím B — dopočítaný',T.toFixed(3)]);
     L.push(['Férová šanca',pct(p)],
            ['Hranica hodnoty',rmin.toFixed(3)],
            ['PA',pb(pa),pa<=0],
