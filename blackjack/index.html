@@ -1045,6 +1045,9 @@ body.amb-on { padding-bottom: 66px; }
 .kelly-inputs-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
 @media (max-width: 520px) {
   .kelly-inputs-4 { grid-template-columns: 1fr 1fr; }
+  /* mobil: 2×2, aby sa percentá zmestili do buniek */
+  .count-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #box-adv-mode { max-width: 100%; min-width: 0; }
 }
 .ki { display: flex; flex-direction: column; gap: 5px; }
 .ki label {
